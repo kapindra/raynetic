@@ -36,10 +36,30 @@ const apps = [
       "/assets/apps/scascanaikeyboard/4.webp",
       "/assets/apps/scascanaikeyboard/5.webp"
     ],
-    iosLink: "#",
-    androidLink: "#",
+    iosLink: "https://apps.apple.com/us/app/scascanaikeyboard/id6792819058",
+    androidLink: "https://play.google.com/store/apps/details?id=com.raynetic.machhindrakeyboard",
     carouselWidthClass: "max-w-2xl",
     imageFitClass: "object-contain bg-black/5"
+  },
+  {
+    id: "habitpills",
+    tabName: "HabitPills",
+    name: "HabitPills - Habit Tracker app",
+    category: "App",
+    description: "Modern professionals make thousands of decisions every single day. Don't let your habit tracker add to your cognitive overload.\n\nHabitPills: Routine Planner is the calm, minimalist habit tracker designed specifically for busy desk workers, entrepreneurs, and ambitious professionals. Break free from complex, bloated productivity tools and build sustainable work and wellness routines without the overwhelm. Whether your goal is to protect your deep work time, remember to hydrate at your desk, or disconnect for better sleep, HabitPills is the most intuitive tracker to help you stay consistent.",
+    logo: "/assets/apps/habitpills/logo.webp",
+    screenshots: [
+      "/assets/apps/habitpills/1.webp",
+      "/assets/apps/habitpills/2.webp",
+      "/assets/apps/habitpills/3.webp",
+      "/assets/apps/habitpills/4.webp",
+      "/assets/apps/habitpills/5.webp",
+      "/assets/apps/habitpills/6.webp"
+    ],
+    iosLink: "https://apps.apple.com/eg/app/habitpills-habit-tracker/id6770180120",
+    androidLink: "https://play.google.com/store/apps/details?id=com.habitpills",
+    carouselWidthClass: "max-w-sm",
+    imageFitClass: "object-cover"
   }
 ];
 ---
@@ -75,19 +95,24 @@ const apps = [
     <div class="max-w-7xl mx-auto px-4 md:px-8">
       
       <!-- Tabs Navigation -->
-      <div class="flex overflow-x-auto hide-scrollbar gap-4 mb-12 border-b border-border/50 pb-4" role="tablist">
-        {apps.map((app, idx) => (
-          <button
-            class={`tab-btn flex-shrink-0 px-6 py-3 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 border flex items-center gap-3 ${idx === 0 ? 'bg-accent/10 text-accent border-accent/30' : 'bg-transparent text-text-muted border-transparent hover:border-border hover:text-white'}`}
-            data-target={app.id}
-            role="tab"
-            aria-selected={idx === 0 ? "true" : "false"}
-            aria-controls={`panel-${app.id}`}
-          >
-            <img src={app.logo} alt="" class="w-6 h-6 rounded-full object-cover" />
-            {app.name}
-          </button>
-        ))}
+      <div class="flex justify-center mb-16">
+        <div class="inline-flex overflow-x-auto hide-scrollbar gap-2 p-1.5 bg-bg-2/50 backdrop-blur-md border border-border/50 rounded-2xl shadow-inner max-w-full" role="tablist">
+          {apps.map((app, idx) => (
+            <button
+              class={`tab-btn flex-shrink-0 px-6 py-3 md:px-8 md:py-3.5 rounded-xl font-bold text-sm sm:text-base transition-colors duration-300 flex items-center gap-3 relative overflow-hidden group outline-none cursor-pointer ${idx === 0 ? '!text-white' : 'text-text-muted hover:text-text'}`}
+              data-target={app.id}
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              aria-controls={`panel-${app.id}`}
+            >
+              <!-- Active Background Pill -->
+              <div class={`tab-bg absolute inset-0 bg-accent transition-all duration-300 rounded-xl z-0 ${idx === 0 ? 'opacity-100 shadow-md' : 'opacity-0 group-hover:opacity-10'}`}></div>
+              
+              <img src={app.logo} alt="" class="w-6 h-6 md:w-7 md:h-7 rounded-full object-cover shadow-sm relative z-10" />
+              <span class="relative z-10 tracking-wide">{app.tabName || app.name}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <!-- Tabs Content -->
@@ -118,17 +143,17 @@ const apps = [
                       <h2 class="text-3xl md:text-5xl font-bold text-white">{app.name}</h2>
                     </div>
                     
-                    <p class="text-lg text-text-muted leading-relaxed">
+                    <p class="text-lg text-text-muted leading-relaxed whitespace-pre-line">
                       {app.description}
                     </p>
                     
                     <!-- Store Links -->
                     <div class="flex flex-wrap gap-4 pt-4">
-                      <a href={app.iosLink} class="flex items-center gap-2 px-6 py-3 bg-bg-2 border border-border hover:border-accent hover:bg-bg rounded-xl transition-all shadow-glow hover:shadow-hover text-white font-bold">
+                      <a href={app.iosLink} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-6 py-3 bg-bg-2 border border-border hover:border-accent hover:bg-bg rounded-xl transition-all shadow-glow hover:shadow-hover text-white font-bold">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.04 2.26-.79 3.59-.75 1.56.05 2.87.68 3.77 1.83-2.61 1.63-2.15 5.09.52 6.13-1.12 2.5-2.07 3.99-2.96 4.96zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
                         App Store
                       </a>
-                      <a href={app.androidLink} class="flex items-center gap-2 px-6 py-3 bg-bg-2 border border-border hover:border-accent hover:bg-bg rounded-xl transition-all shadow-glow hover:shadow-hover text-white font-bold">
+                      <a href={app.androidLink} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-6 py-3 bg-bg-2 border border-border hover:border-accent hover:bg-bg rounded-xl transition-all shadow-glow hover:shadow-hover text-white font-bold">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.52 11.23l2.67-4.63c.1-.18.04-.41-.14-.51-.18-.1-.41-.04-.51.14l-2.67 4.63c-1.39-.63-2.92-.99-4.54-.99s-3.15.36-4.54.99L5.12 6.23c-.1-.18-.33-.24-.51-.14-.18.1-.24.33-.14.51l2.67 4.63C3.01 13.06 0 17.15 0 22h24c0-4.85-3.01-8.94-7.15-10.77zM8.5 18c-.83 0-1.5-.67-1.5-1.5S7.67 15 8.5 15s1.5.67 1.5 1.5S9.33 18 8.5 18zm7 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
                         Google Play
                       </a>
@@ -158,9 +183,9 @@ const apps = [
                   </button>
 
                   <!-- Indicators -->
-                  <div class="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10" id={`carousel-dots-${app.id}`}>
+                  <div class="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10 px-4" id={`carousel-dots-${app.id}`}>
                     {app.screenshots.map((_, sIdx) => (
-                      <button class={`carousel-dot h-2 rounded-full transition-all cursor-pointer ${sIdx === 0 ? 'bg-accent w-6' : 'bg-white/50 hover:bg-white w-2'}`} data-target={`carousel-track-${app.id}`} data-index={sIdx} aria-label={`Go to slide ${sIdx + 1}`}></button>
+                      <button class={`carousel-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer overflow-hidden relative shadow-sm ${sIdx === 0 ? 'w-10 bg-accent' : 'w-5 bg-white/40 hover:bg-white/80'}`} data-target={`carousel-track-${app.id}`} data-index={sIdx} aria-label={`Go to slide ${sIdx + 1}`}></button>
                     ))}
                   </div>
                 </div>
@@ -188,14 +213,25 @@ const apps = [
 
         // Reset all buttons
         tabBtns.forEach(b => {
-          b.classList.remove('bg-accent/10', 'text-accent', 'border-accent/30');
-          b.classList.add('bg-transparent', 'text-text-muted', 'border-transparent');
+          b.classList.remove('!text-white', 'text-white');
+          b.classList.add('text-text-muted', 'hover:text-text');
           b.setAttribute('aria-selected', 'false');
+          const bg = b.querySelector('.tab-bg');
+          if(bg) {
+             bg.classList.remove('opacity-100', 'shadow-md');
+             bg.classList.add('opacity-0', 'group-hover:opacity-10');
+          }
         });
 
         // Activate clicked button
-        btn.classList.add('bg-accent/10', 'text-accent', 'border-accent/30');
-        btn.classList.remove('bg-transparent', 'text-text-muted', 'border-transparent');
+        btn.classList.add('!text-white');
+        btn.classList.remove('text-text-muted', 'hover:text-text');
+        btn.setAttribute('aria-selected', 'true');
+        const activeBg = btn.querySelector('.tab-bg');
+        if(activeBg) {
+           activeBg.classList.add('opacity-100', 'shadow-md');
+           activeBg.classList.remove('opacity-0', 'group-hover:opacity-10');
+        }
         btn.setAttribute('aria-selected', 'true');
 
         // Hide all panels
@@ -233,11 +269,11 @@ const apps = [
         // Update dots
         dots.forEach((dot, idx) => {
           if (idx === currentIndex) {
-            dot.classList.remove('bg-white/50', 'w-2');
-            dot.classList.add('bg-accent', 'w-6');
+            dot.classList.remove('bg-white/40', 'hover:bg-white/80', 'w-5');
+            dot.classList.add('bg-accent', 'w-10');
           } else {
-            dot.classList.remove('bg-accent', 'w-6');
-            dot.classList.add('bg-white/50', 'w-2');
+            dot.classList.remove('bg-accent', 'w-10');
+            dot.classList.add('bg-white/40', 'hover:bg-white/80', 'w-5');
           }
         });
         
@@ -278,6 +314,11 @@ const apps = [
 </script>
 
 <style>
+  /* Ensure active tabs always have white text */
+  :global(.tab-btn[aria-selected="true"]) {
+    color: #ffffff !important;
+  }
+  
   /* Ensure carousel buttons are dark blue with white text in light theme */
   :global([data-theme="light"]) .carousel-nav-btn {
     background-color: var(--color-accent) !important;
