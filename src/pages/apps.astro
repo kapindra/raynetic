@@ -20,6 +20,8 @@ const apps = [
     ],
     iosLink: "#",
     androidLink: "#",
+    privacyPolicyUrl: "/apps/brainiq/privacy-policy",
+    termsUrl: "/apps/brainiq/terms-and-conditions",
     carouselWidthClass: "max-w-sm",
     imageFitClass: "object-cover"
   },
@@ -158,6 +160,21 @@ const apps = [
                         Google Play
                       </a>
                     </div>
+                    
+                    <!-- Legal Links -->
+                    {(app.privacyPolicyUrl || app.termsUrl) && (
+                      <div class="flex flex-wrap items-center gap-4 pt-6 mt-4 border-t border-border/50 text-sm">
+                        {app.privacyPolicyUrl && (
+                          <a href={app.privacyPolicyUrl} class="text-text-muted hover:text-accent transition-colors underline underline-offset-4 decoration-border hover:decoration-accent">Privacy Policy</a>
+                        )}
+                        {(app.privacyPolicyUrl && app.termsUrl) && (
+                          <span class="text-border">•</span>
+                        )}
+                        {app.termsUrl && (
+                          <a href={app.termsUrl} class="text-text-muted hover:text-accent transition-colors underline underline-offset-4 decoration-border hover:decoration-accent">Terms & Conditions</a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
 
