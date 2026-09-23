@@ -21,7 +21,6 @@ const apps = [
     iosLink: "#",
     androidLink: "#",
     carouselWidthClass: "max-w-sm",
-    imageAspectClass: "aspect-[9/16]",
     imageFitClass: "object-cover"
   },
   {
@@ -40,7 +39,6 @@ const apps = [
     iosLink: "#",
     androidLink: "#",
     carouselWidthClass: "max-w-2xl",
-    imageAspectClass: "aspect-[4/3] md:aspect-video",
     imageFitClass: "object-contain bg-black/5"
   }
 ];
@@ -139,12 +137,12 @@ const apps = [
                 </div>
 
                 <!-- Screenshots Carousel (Right) -->
-                <div class={`flex-1 w-full mx-auto lg:mx-0 overflow-hidden relative group/carousel rounded-3xl shadow-2xl border-4 border-bg-2 bg-bg-2 ${app.carouselWidthClass || 'max-w-sm'}`}>
+                <div class={`flex-1 w-full mx-auto lg:mx-0 overflow-hidden relative group/carousel rounded-3xl shadow-2xl border-4 border-bg-2 bg-bg-2 h-[500px] sm:h-[600px] lg:h-[680px] ${app.carouselWidthClass || 'max-w-sm'}`}>
                   
                   <!-- Carousel Track -->
                   <div class="flex transition-transform duration-500 ease-out h-full items-center" id={`carousel-track-${app.id}`}>
                     {app.screenshots.map((screenshot, sIdx) => (
-                      <div class={`w-full flex-shrink-0 relative ${app.imageAspectClass || 'aspect-[9/16]'}`}>
+                      <div class="w-full h-full flex-shrink-0 relative">
                         <img src={screenshot} alt={`${app.name} Screenshot ${sIdx + 1}`} class={`w-full h-full ${app.imageFitClass || 'object-cover'}`} />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 pointer-events-none"></div>
                       </div>
