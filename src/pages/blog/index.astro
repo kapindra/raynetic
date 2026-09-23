@@ -49,7 +49,7 @@ const categories = ['All', ...new Set(activePosts.map(p => p.data.category))];
             type="button"
             role="tab"
             aria-selected={idx === 0 ? "true" : "false"}
-            class={`category-tab px-4 py-2 border text-xs font-mono font-bold rounded-xl transition-all cursor-pointer ${idx === 0 ? 'bg-accent text-bg border-accent' : 'border-border text-text-muted hover:text-white hover:border-text-muted'}`}
+            class={`category-tab px-4 py-2 border text-xs font-mono font-bold rounded-xl transition-all cursor-pointer ${idx === 0 ? 'bg-accent text-white border-accent' : 'border-border text-text-muted hover:text-white hover:border-text-muted'}`}
             data-category={cat}
           >
             {cat}
@@ -111,7 +111,7 @@ const categories = ['All', ...new Set(activePosts.map(p => p.data.category))];
             </div>
 
             <div class="pt-6 border-t border-border">
-              <a href={`/blog/${featuredPost.id}`} class="px-5 py-2.5 bg-accent hover:bg-accent/80 text-bg font-sans font-bold text-xs rounded-xl transition-all shadow-glow hover:shadow-hover">
+              <a href={`/blog/${featuredPost.id}`} class="px-5 py-2.5 bg-accent hover:bg-accent/80 text-white font-sans font-bold text-xs rounded-xl transition-all shadow-glow hover:shadow-hover">
                 Read Article &rarr;
               </a>
             </div>
@@ -241,13 +241,13 @@ const categories = ['All', ...new Set(activePosts.map(p => p.data.category))];
         // Remove active state
         tabs.forEach(t => {
           t.setAttribute('aria-selected', 'false');
-          t.classList.remove('bg-accent', 'text-bg', 'border-accent');
+          t.classList.remove('bg-accent', 'text-white', 'border-accent');
           t.classList.add('border-border', 'text-text-muted');
         });
 
         // Add active state
         target.setAttribute('aria-selected', 'true');
-        target.classList.add('bg-accent', 'text-bg', 'border-accent');
+        target.classList.add('bg-accent', 'text-white', 'border-accent');
         target.classList.remove('border-border', 'text-text-muted');
 
         currentCategory = target.dataset.category || 'All';

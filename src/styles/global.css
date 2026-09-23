@@ -6,7 +6,7 @@
   --color-bg-2: #0F1729;
   --color-surface: #151D35;
   --color-border: #1E2A45;
-  --color-accent: #00D4C8;
+  --color-accent: #4DA6FF;
   --color-accent-2: #7B61FF;
   --color-accent-warm: #FF6B35;
   --color-text: #E8EDF7;
@@ -35,7 +35,7 @@
   --color-bg-2: #0F1729;
   --color-surface: #151D35;
   --color-border: #1E2A45;
-  --color-accent: #00D4C8;
+  --color-accent: #4DA6FF;
   --color-accent-2: #7B61FF;
   --color-accent-warm: #FF6B35;
   --color-text: #E8EDF7;
@@ -60,7 +60,7 @@
   --color-bg-2: #F1F5F9;      /* Light grey for grid splits */
   --color-surface: #FFFFFF;   /* Pure white cards */
   --color-border: #E2E8F0;    /* Soft slate borders */
-  --color-accent: #0D9488;    /* Deep teal-600 */
+  --color-accent: #003E75;    /* Deep blue */
   --color-accent-2: #4F46E5;  /* Deep Indigo-600 */
   --color-accent-warm: #EA580C;/* Deep Orange-600 */
   --color-text: #0F172A;      /* Slate-900 */
@@ -211,6 +211,15 @@ img {
 [data-theme="light"] summary.text-white,
 [data-theme="light"] button.text-white {
   color: var(--color-heading) !important;
+}
+
+/* Force solid accent backgrounds to keep white text in light theme */
+[data-theme="light"] a.bg-accent,
+[data-theme="light"] button.bg-accent,
+[data-theme="light"] div.bg-accent,
+[data-theme="light"] span.bg-accent,
+[data-theme="light"] .bg-accent {
+  color: #FFFFFF !important;
 }
 
 /* Light Theme transparency background overrides */
