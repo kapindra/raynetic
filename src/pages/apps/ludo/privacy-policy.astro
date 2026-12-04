@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Privacy Policy - Ludo Game"
+  description="Privacy Policy for the Ludo Game app by Raynetic Solutions."
+>
+  <section class="pt-32 pb-20 border-b border-border">
+    <div class="max-w-4xl mx-auto px-4 md:px-8">
+      <div class="mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Privacy Policy for Ludo Game</h1>
+        <p class="text-text-muted">Effective Date: December 3, 2026</p>
+        <p class="text-text-muted">Developer: Raynetic Solutions</p>
+        <p class="text-text-muted">App Name: Ludo Game (<code>com.raynetic.ludo</code>)</p>
+        <p class="text-text-muted">Contact Email: <a href="mailto:support@rayneticsolutions.com" class="text-accent hover:text-white">support@rayneticsolutions.com</a></p>
+      </div>
+      
+      <div class="prose prose-invert prose-lg prose-headings:text-white prose-a:text-accent hover:prose-a:text-white max-w-none">
+        <h2>1. Overview</h2>
+        <p>
+          Raynetic Solutions ("we," "our," or "us") respects your privacy. This Privacy Policy explains how <strong>Ludo Game</strong> (including its Classic Ludo and Snakes &amp; Ladders game modes) handles information when you use our mobile application on iOS and Android.
+        </p>
+        <p>
+          <strong>Ludo Game</strong> is an offline-capable tabletop board game. We do <strong>not</strong> require user accounts, registration, or sign-in, and we do <strong>not</strong> operate our own backend servers to collect or store your personal data.
+        </p>
+
+        <h2>2. Information Stored Locally on Your Device</h2>
+        <p>
+          To provide core gameplay and preferences, the app stores the following data <strong>locally on your device only</strong> (never transmitted to our servers):
+        </p>
+        <ul>
+          <li><strong>Game Settings &amp; Preferences:</strong> Sound volume, haptics, gameplay rules (e.g., Fast Start, Dice Roll Placement, Cut Pieces), and selected board, piece, dice, and sound themes.</li>
+          <li><strong>Saved Match Progress:</strong> In-progress Ludo and Snakes &amp; Ladders game states so you can resume unfinished matches.</li>
+          <li><strong>24-Hour Cosmetic Unlock Timestamps:</strong> Local expiration timestamps recording when a board, piece, dice, or sound theme was temporarily unlocked by watching a rewarded video ad.</li>
+          <li><strong>In-App Review State:</strong> Local match completion counts and cooldown timestamps used to avoid prompting for app store reviews too frequently.</li>
+        </ul>
+        <p>
+          You can clear all locally stored data at any time by clearing the app's storage in your device settings or uninstalling the app.
+        </p>
+
+        <h2>3. Third-Party Services &amp; Data Collection</h2>
+        <p>
+          While we do not collect personal information directly, <strong>Ludo Game</strong> integrates trusted third-party SDKs that may collect certain device and usage data as described below:
+        </p>
+
+        <h3>A. Google AdMob (Advertising)</h3>
+        <p>We use <strong>Google AdMob</strong> to display:</p>
+        <ul>
+          <li><strong>Interstitial Ads</strong> when starting a fresh match.</li>
+          <li><strong>Rewarded Video Ads</strong> when you choose to watch an ad to unlock premium themes or sound packs for 24 hours.</li>
+        </ul>
+        <p>
+          Depending on your device settings and consent choices, Google AdMob and its advertising partners may automatically collect and process:
+        </p>
+        <ul>
+          <li><strong>Device Identifiers:</strong> Advertising ID (IDFA on iOS if you grant App Tracking Transparency permission; Google Advertising ID on Android).</li>
+          <li><strong>Device &amp; Network Information:</strong> IP address (which may be used to estimate general location such as country/city), device model, OS version, language, and app version.</li>
+          <li><strong>Ad Interaction Data:</strong> Ad impressions, clicks, video completion events (to grant 24-hour unlocks), and diagnostics for fraud prevention and ad performance.</li>
+        </ul>
+        <p>For more information on how Google uses data, please review:</p>
+        <ul>
+          <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+          <li>How Google uses information from sites or apps that use our services: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a></li>
+        </ul>
+
+        <h3>B. Apple App Store &amp; Google Play In-App Review</h3>
+        <p>
+          The app includes a <strong>"Rate &amp; Review"</strong> button in Settings and may display the native Apple (<code>SKStoreReviewController</code>) or Google Play In-App Review prompt after completed matches. Ratings and reviews are submitted directly through Apple or Google under their respective privacy policies; we do not collect or store your store account details.
+        </p>
+
+        <h2>4. App Permissions</h2>
+        <ul>
+          <li><strong>Internet Access (<code>INTERNET</code> on Android):</strong> Used solely to load and display advertisements via Google AdMob and open store review pages when requested.</li>
+          <li><strong>Tracking Permission (iOS App Tracking Transparency):</strong> On iOS, the app may ask for your permission to allow tracking so AdMob can deliver more relevant ads. If you decline, you will still be able to play the full game and receive non-personalized ads.</li>
+        </ul>
+
+        <h2>5. Your Privacy Choices &amp; Opt-Out</h2>
+        <ul>
+          <li><strong>iOS:</strong> You can manage or revoke tracking permission anytime in <strong>Settings → Privacy &amp; Security → Tracking</strong> (or <strong>Settings → Ludo Game</strong>).</li>
+          <li><strong>Android:</strong> You can reset or delete your Advertising ID or opt out of personalized ads in <strong>Settings → Google → Ads</strong> (or <strong>Privacy → Ads</strong> depending on your Android version).</li>
+        </ul>
+
+        <h2>6. Children's Privacy</h2>
+        <p>
+          <strong>Ludo Game</strong> is a general-audience board game and is not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal information from children. If you believe a child has provided personal data through a third-party service, please contact us at <a href="mailto:support@rayneticsolutions.com">support@rayneticsolutions.com</a> so we can assist.
+        </p>
+
+        <h2>7. Data Security &amp; Retention</h2>
+        <p>
+          All gameplay preferences and saved matches remain on your device. Third-party ad data retention and security are governed by Google's privacy policies.
+        </p>
+
+        <h2>8. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated "Effective Date." Continued use of the app after updates constitutes acceptance of the revised policy.
+        </p>
+
+        <h2>9. Contact Us</h2>
+        <p>
+          If you have questions or requests regarding this Privacy Policy, please contact:<br />
+          <strong>Raynetic Solutions</strong><br />
+          Email: <a href="mailto:support@rayneticsolutions.com">support@rayneticsolutions.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

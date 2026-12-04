@@ -1,68 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const apps = [
+const games = [
   {
     id: "brain-iq",
     name: "Brain IQ",
     category: "Game",
     description: "Train your brain and test your intellect with Brain IQ, the ultimate collection of cognitive puzzles, crossword challenges, and memory games. Designed to improve vocabulary and arithmetic skills while providing hours of fun, Brain IQ features a beautifully crafted cognitive journey map with progressively difficult levels.",
     logo: "/assets/apps/brainiq/logo.png",
-    screenshots: [
-      "/assets/apps/brainiq/home_page_image.jpg",
-      "/assets/apps/brainiq/Home%20page.jpg",
-      "/assets/apps/brainiq/Game%20map.jpg",
-      "/assets/apps/brainiq/Letter%20connect%20levels.jpg",
-      "/assets/apps/brainiq/Hangman%20levels.jpg",
-      "/assets/apps/brainiq/Crossword%20Puzzle%20levels.jpg",
-      "/assets/apps/brainiq/Memory%20game%20levels.jpg",
-      "/assets/apps/brainiq/Game%20types%20overview.jpg"
-    ],
     iosLink: "https://apps.apple.com/us/app/brain-iq-brain-game/id6816879098",
     androidLink: "https://play.google.com/store/apps/details?id=com.rayneticsolutions.brainiq",
     privacyPolicyUrl: "/apps/brainiq/privacy-policy",
-    termsUrl: "/apps/brainiq/terms-and-conditions",
-    carouselWidthClass: "max-w-sm",
-    imageFitClass: "object-cover"
+    termsUrl: "/apps/brainiq/terms-and-conditions"
   },
+  {
+    id: "ludo-game",
+    name: "Ludo Game",
+    category: "Game",
+    description: "An offline-capable tabletop board game featuring Classic Ludo and Snakes & Ladders game modes, customizable boards, piece styles, dice styles, and sound themes.",
+    logo: "/assets/apps/ludo/logo.png",
+    iosLink: "#",
+    androidLink: "#",
+    privacyPolicyUrl: "/apps/ludo/privacy-policy",
+    termsUrl: "/apps/ludo/terms-and-conditions"
+  }
+];
+
+const apps = [
   {
     id: "scascan-ai-keyboard",
     name: "ScascanAiKeyboard",
     category: "App",
     description: "ScascanAiKeyboard: Your AI Writing Assistant in Every App. Stop switching between apps to polish your writing. ScascanAiKeyboard brings the power of DeepSeek AI directly to your fingertips, helping you write better, faster, and more professionally everywhere you type.",
     logo: "/assets/apps/scascanaikeyboard/logo.webp",
-    screenshots: [
-      "/assets/apps/scascanaikeyboard/1.webp",
-      "/assets/apps/scascanaikeyboard/2.webp",
-      "/assets/apps/scascanaikeyboard/3.webp",
-      "/assets/apps/scascanaikeyboard/4.webp",
-      "/assets/apps/scascanaikeyboard/5.webp"
-    ],
     iosLink: "https://apps.apple.com/us/app/scascanaikeyboard/id6792819058",
-    androidLink: "https://play.google.com/store/apps/details?id=com.raynetic.machhindrakeyboard",
-    carouselWidthClass: "max-w-2xl",
-    imageFitClass: "object-contain bg-black/5"
+    androidLink: "https://play.google.com/store/apps/details?id=com.raynetic.machhindrakeyboard"
   },
   {
     id: "habitpills",
-    tabName: "HabitPills",
     name: "HabitPills - Habit Tracker app",
     category: "App",
     description: "Modern professionals make thousands of decisions every single day. Don't let your habit tracker add to your cognitive overload.\n\nHabitPills: Routine Planner is the calm, minimalist habit tracker designed specifically for busy desk workers, entrepreneurs, and ambitious professionals. Break free from complex, bloated productivity tools and build sustainable work and wellness routines without the overwhelm. Whether your goal is to protect your deep work time, remember to hydrate at your desk, or disconnect for better sleep, HabitPills is the most intuitive tracker to help you stay consistent.",
     logo: "/assets/apps/habitpills/logo.webp",
-    screenshots: [
-      "/assets/apps/habitpills/1.webp",
-      "/assets/apps/habitpills/2.webp",
-      "/assets/apps/habitpills/3.webp",
-      "/assets/apps/habitpills/4.webp",
-      "/assets/apps/habitpills/5.webp",
-      "/assets/apps/habitpills/6.webp"
-    ],
     iosLink: "https://apps.apple.com/eg/app/habitpills-habit-tracker/id6770180120",
-    androidLink: "https://play.google.com/store/apps/details?id=com.habitpills",
-    carouselWidthClass: "max-w-sm",
-    imageFitClass: "object-cover"
+    androidLink: "https://play.google.com/store/apps/details?id=com.habitpills"
   }
+];
+
+const sections = [
+  { id: "games", title: "Games", items: games },
+  { id: "apps", title: "Apps", items: apps }
 ];
 ---
 
@@ -92,254 +79,73 @@ const apps = [
     </div>
   </section>
 
-  <!-- Apps Tabs Section -->
-  <section class="py-24 border-b border-border">
-    <div class="max-w-7xl mx-auto px-4 md:px-8">
-      
-      <!-- Tabs Navigation -->
-      <div class="flex justify-center mb-16">
-        <div class="inline-flex overflow-x-auto hide-scrollbar gap-2 p-1.5 bg-bg-2/50 backdrop-blur-md border border-border/50 rounded-2xl shadow-inner max-w-full" role="tablist">
-          {apps.map((app, idx) => (
-            <button
-              class={`tab-btn flex-shrink-0 px-6 py-3 md:px-8 md:py-3.5 rounded-xl font-bold text-sm sm:text-base transition-colors duration-300 flex items-center gap-3 relative overflow-hidden group outline-none cursor-pointer ${idx === 0 ? '!text-white' : 'text-text-muted hover:text-text'}`}
-              data-target={app.id}
-              role="tab"
-              aria-selected={idx === 0 ? "true" : "false"}
-              aria-controls={`panel-${app.id}`}
-            >
-              <!-- Active Background Pill -->
-              <div class={`tab-bg absolute inset-0 bg-accent transition-all duration-300 rounded-xl z-0 ${idx === 0 ? 'opacity-100 shadow-md' : 'opacity-0 group-hover:opacity-10'}`}></div>
-              
-              <img src={app.logo} alt="" class="w-6 h-6 md:w-7 md:h-7 rounded-full object-cover shadow-sm relative z-10" />
-              <span class="relative z-10 tracking-wide">{app.tabName || app.name}</span>
-            </button>
+  <!-- Games & Apps Sections -->
+  {sections.map((section) => (
+    <section id={section.id} class="py-20 border-b border-border">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <h2 class="text-2xl md:text-4xl font-bold text-white mb-10">{section.title}</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {section.items.map((app) => (
+            <div class="glass-panel border border-border rounded-3xl p-8 flex flex-col justify-between">
+              <div class="space-y-4 md:space-y-6">
+                <div class="flex items-center gap-3">
+                  <span class="px-3 py-1 bg-accent/20 text-accent border border-accent/30 rounded-full text-[10px] md:text-xs font-mono font-bold uppercase tracking-wider">
+                    {app.category}
+                  </span>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                  {app.logo ? (
+                    <img src={app.logo} alt={`${app.name} Logo`} class="w-16 h-16 aspect-square object-cover rounded-full shadow-lg border-2 border-border/50 bg-bg-2 flex-shrink-0" />
+                  ) : (
+                    <div class="w-16 h-16 rounded-full shadow-lg border-2 border-border/50 bg-bg-2 flex items-center justify-center text-accent flex-shrink-0" aria-hidden="true">
+                      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                      </svg>
+                    </div>
+                  )}
+                  <h3 class="text-2xl md:text-3xl font-bold text-white">{app.name}</h3>
+                </div>
+                
+                <p class="text-base md:text-lg text-text-muted leading-relaxed whitespace-pre-line">
+                  {app.description}
+                </p>
+              </div>
+
+              <div class="pt-6">
+                <!-- Store Links -->
+                <div class="flex flex-wrap gap-4">
+                  <a href={app.iosLink} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-6 py-3 bg-bg-2 border border-border hover:border-accent hover:bg-bg rounded-xl transition-all shadow-glow hover:shadow-hover text-white font-bold">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.04 2.26-.79 3.59-.75 1.56.05 2.87.68 3.77 1.83-2.61 1.63-2.15 5.09.52 6.13-1.12 2.5-2.07 3.99-2.96 4.96zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+                    App Store
+                  </a>
+                  <a href={app.androidLink} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-6 py-3 bg-bg-2 border border-border hover:border-accent hover:bg-bg rounded-xl transition-all shadow-glow hover:shadow-hover text-white font-bold">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.52 11.23l2.67-4.63c.1-.18.04-.41-.14-.51-.18-.1-.41-.04-.51.14l-2.67 4.63c-1.39-.63-2.92-.99-4.54-.99s-3.15.36-4.54.99L5.12 6.23c-.1-.18-.33-.24-.51-.14-.18.1-.24.33-.14.51l2.67 4.63C3.01 13.06 0 17.15 0 22h24c0-4.85-3.01-8.94-7.15-10.77zM8.5 18c-.83 0-1.5-.67-1.5-1.5S7.67 15 8.5 15s1.5.67 1.5 1.5S9.33 18 8.5 18zm7 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                    Google Play
+                  </a>
+                </div>
+                
+                <!-- Legal Links -->
+                {(app.privacyPolicyUrl || app.termsUrl) && (
+                  <div class="flex flex-wrap items-center gap-4 pt-6 mt-6 border-t border-border/50 text-sm">
+                    {app.privacyPolicyUrl && (
+                      <a href={app.privacyPolicyUrl} class="text-text-muted hover:text-accent transition-colors underline underline-offset-4 decoration-border hover:decoration-accent">Privacy Policy</a>
+                    )}
+                    {(app.privacyPolicyUrl && app.termsUrl) && (
+                      <span class="text-border">•</span>
+                    )}
+                    {app.termsUrl && (
+                      <a href={app.termsUrl} class="text-text-muted hover:text-accent transition-colors underline underline-offset-4 decoration-border hover:decoration-accent">Terms & Conditions</a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
           ))}
         </div>
       </div>
-
-      <!-- Tabs Content -->
-      <div class="tab-panels relative min-h-[500px]">
-        {apps.map((app, idx) => (
-          <div 
-            id={`panel-${app.id}`}
-            class={`tab-panel transition-all duration-500 absolute w-full ${idx === 0 ? 'opacity-100 relative z-10 translate-y-0' : 'opacity-0 invisible absolute top-0 z-0 translate-y-4'}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${app.id}`}
-          >
-            <div class="glass-panel border border-border rounded-3xl p-8 md:p-12">
-              
-              <!-- App Layout: Left Info, Right Slider -->
-              <div class="flex flex-col lg:flex-row gap-12 lg:items-center">
-                
-                <!-- App Header Info (Left) -->
-                <div class="flex-1 lg:max-w-xl">
-                  <div class="space-y-4 md:space-y-6">
-                    <div class="flex items-center gap-3">
-                      <span class="px-3 py-1 bg-accent/20 text-accent border border-accent/30 rounded-full text-[10px] md:text-xs font-mono font-bold uppercase tracking-wider">
-                        {app.category}
-                      </span>
-                    </div>
-                    
-                    <div class="flex items-center gap-4 md:gap-6">
-                      <img src={app.logo} alt={`${app.name} Logo`} class="w-16 h-16 md:w-20 md:h-20 object-cover rounded-full shadow-lg border-2 border-border/50 bg-bg-2 flex-shrink-0" />
-                      <h2 class="text-3xl md:text-5xl font-bold text-white">{app.name}</h2>
-                    </div>
-                    
-                    <p class="text-lg text-text-muted leading-relaxed whitespace-pre-line">
-                      {app.description}
-                    </p>
-                    
-                    <!-- Store Links -->
-                    <div class="flex flex-wrap gap-4 pt-4">
-                      <a href={app.iosLink} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-6 py-3 bg-bg-2 border border-border hover:border-accent hover:bg-bg rounded-xl transition-all shadow-glow hover:shadow-hover text-white font-bold">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.04 2.26-.79 3.59-.75 1.56.05 2.87.68 3.77 1.83-2.61 1.63-2.15 5.09.52 6.13-1.12 2.5-2.07 3.99-2.96 4.96zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-                        App Store
-                      </a>
-                      <a href={app.androidLink} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-6 py-3 bg-bg-2 border border-border hover:border-accent hover:bg-bg rounded-xl transition-all shadow-glow hover:shadow-hover text-white font-bold">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.52 11.23l2.67-4.63c.1-.18.04-.41-.14-.51-.18-.1-.41-.04-.51.14l-2.67 4.63c-1.39-.63-2.92-.99-4.54-.99s-3.15.36-4.54.99L5.12 6.23c-.1-.18-.33-.24-.51-.14-.18.1-.24.33-.14.51l2.67 4.63C3.01 13.06 0 17.15 0 22h24c0-4.85-3.01-8.94-7.15-10.77zM8.5 18c-.83 0-1.5-.67-1.5-1.5S7.67 15 8.5 15s1.5.67 1.5 1.5S9.33 18 8.5 18zm7 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-                        Google Play
-                      </a>
-                    </div>
-                    
-                    <!-- Legal Links -->
-                    {(app.privacyPolicyUrl || app.termsUrl) && (
-                      <div class="flex flex-wrap items-center gap-4 pt-6 mt-4 border-t border-border/50 text-sm">
-                        {app.privacyPolicyUrl && (
-                          <a href={app.privacyPolicyUrl} class="text-text-muted hover:text-accent transition-colors underline underline-offset-4 decoration-border hover:decoration-accent">Privacy Policy</a>
-                        )}
-                        {(app.privacyPolicyUrl && app.termsUrl) && (
-                          <span class="text-border">•</span>
-                        )}
-                        {app.termsUrl && (
-                          <a href={app.termsUrl} class="text-text-muted hover:text-accent transition-colors underline underline-offset-4 decoration-border hover:decoration-accent">Terms & Conditions</a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <!-- Screenshots Carousel (Right) -->
-                <div class={`flex-1 w-full mx-auto lg:mx-0 overflow-hidden relative group/carousel rounded-3xl shadow-2xl border-4 border-bg-2 bg-bg-2 h-[500px] sm:h-[600px] lg:h-[680px] ${app.carouselWidthClass || 'max-w-sm'}`}>
-                  
-                  <!-- Carousel Track -->
-                  <div class="flex transition-transform duration-500 ease-out h-full items-center" id={`carousel-track-${app.id}`}>
-                    {app.screenshots.map((screenshot, sIdx) => (
-                      <div class="w-full h-full flex-shrink-0 relative">
-                        <img src={screenshot} alt={`${app.name} Screenshot ${sIdx + 1}`} class={`w-full h-full ${app.imageFitClass || 'object-cover'}`} />
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 pointer-events-none"></div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <!-- Navigation Arrows -->
-                  <button class="carousel-nav-btn carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 backdrop-blur-md border border-white/20 text-white rounded-full flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-all disabled:opacity-0 z-10 hover:bg-accent cursor-pointer" data-target={`carousel-track-${app.id}`} aria-label="Previous screenshot">
-                    <svg class="w-5 h-5 ml-[-2px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
-                  </button>
-                  <button class="carousel-nav-btn carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 backdrop-blur-md border border-white/20 text-white rounded-full flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-all disabled:opacity-0 z-10 hover:bg-accent cursor-pointer" data-target={`carousel-track-${app.id}`} aria-label="Next screenshot">
-                    <svg class="w-5 h-5 mr-[-2px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
-                  </button>
-
-                  <!-- Indicators -->
-                  <div class="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10 px-4" id={`carousel-dots-${app.id}`}>
-                    {app.screenshots.map((_, sIdx) => (
-                      <button class={`carousel-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer overflow-hidden relative shadow-sm ${sIdx === 0 ? 'w-10 bg-accent' : 'w-5 bg-white/40 hover:bg-white/80'}`} data-target={`carousel-track-${app.id}`} data-index={sIdx} aria-label={`Go to slide ${sIdx + 1}`}></button>
-                    ))}
-                  </div>
-                </div>
-
-              </div>
-
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
+  ))}
 
 </BaseLayout>
-
-<script>
-  // Simple Vanilla JS for Tabs
-  document.addEventListener('DOMContentLoaded', () => {
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetId = (btn as HTMLElement).dataset.target;
-
-        // Reset all buttons
-        tabBtns.forEach(b => {
-          b.classList.remove('!text-white', 'text-white');
-          b.classList.add('text-text-muted', 'hover:text-text');
-          b.setAttribute('aria-selected', 'false');
-          const bg = b.querySelector('.tab-bg');
-          if(bg) {
-             bg.classList.remove('opacity-100', 'shadow-md');
-             bg.classList.add('opacity-0', 'group-hover:opacity-10');
-          }
-        });
-
-        // Activate clicked button
-        btn.classList.add('!text-white');
-        btn.classList.remove('text-text-muted', 'hover:text-text');
-        btn.setAttribute('aria-selected', 'true');
-        const activeBg = btn.querySelector('.tab-bg');
-        if(activeBg) {
-           activeBg.classList.add('opacity-100', 'shadow-md');
-           activeBg.classList.remove('opacity-0', 'group-hover:opacity-10');
-        }
-        btn.setAttribute('aria-selected', 'true');
-
-        // Hide all panels
-        tabPanels.forEach(panel => {
-          panel.classList.remove('opacity-100', 'relative', 'z-10', 'translate-y-0');
-          panel.classList.add('opacity-0', 'invisible', 'absolute', 'top-0', 'z-0', 'translate-y-4');
-        });
-
-        // Show target panel
-        const targetPanel = document.getElementById(`panel-${targetId}`);
-        if (targetPanel) {
-          targetPanel.classList.remove('opacity-0', 'invisible', 'absolute', 'top-0', 'z-0', 'translate-y-4');
-          targetPanel.classList.add('opacity-100', 'relative', 'z-10', 'translate-y-0');
-        }
-      });
-    });
-
-    // Carousel Logic
-    const carousels = document.querySelectorAll('.group\\/carousel');
-    carousels.forEach(carousel => {
-      const track = carousel.querySelector('[id^="carousel-track-"]') as HTMLElement;
-      if (!track) return;
-      
-      const prevBtn = carousel.querySelector('.carousel-prev') as HTMLButtonElement;
-      const nextBtn = carousel.querySelector('.carousel-next') as HTMLButtonElement;
-      const dots = carousel.querySelectorAll('.carousel-dot');
-      
-      let currentIndex = 0;
-      const totalSlides = dots.length;
-      
-      const updateCarousel = () => {
-        // Move track
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
-        
-        // Update dots
-        dots.forEach((dot, idx) => {
-          if (idx === currentIndex) {
-            dot.classList.remove('bg-white/40', 'hover:bg-white/80', 'w-5');
-            dot.classList.add('bg-accent', 'w-10');
-          } else {
-            dot.classList.remove('bg-accent', 'w-10');
-            dot.classList.add('bg-white/40', 'hover:bg-white/80', 'w-5');
-          }
-        });
-        
-        // Update buttons
-        if (prevBtn) prevBtn.disabled = currentIndex === 0;
-        if (nextBtn) nextBtn.disabled = currentIndex === totalSlides - 1;
-      };
-      
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          if (currentIndex > 0) {
-            currentIndex--;
-            updateCarousel();
-          }
-        });
-      }
-      
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          if (currentIndex < totalSlides - 1) {
-            currentIndex++;
-            updateCarousel();
-          }
-        });
-      }
-      
-      dots.forEach((dot) => {
-        dot.addEventListener('click', (e) => {
-          currentIndex = parseInt((e.target as HTMLElement).dataset.index || '0');
-          updateCarousel();
-        });
-      });
-      
-      // Init
-      updateCarousel();
-    });
-  });
-</script>
-
-<style>
-  /* Ensure active tabs always have white text */
-  :global(.tab-btn[aria-selected="true"]) {
-    color: #ffffff !important;
-  }
-  
-  /* Ensure carousel buttons are dark blue with white text in light theme */
-  :global([data-theme="light"]) .carousel-nav-btn {
-    background-color: var(--color-accent) !important;
-    border-color: transparent !important;
-    color: #ffffff !important;
-  }
-</style>
